@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickCopy — Caption, Bio & Hashtag Helper</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; min-height: 100vh; padding: 2rem 1rem; }
+    .container { max-width: 720px; margin: 0 auto; background: #1e293b; border: 1px solid #334155; border-radius: 18px; padding: 2rem; box-shadow: 0 12px 32px rgba(0,0,0,0.35); }
+    .header { text-align: center; margin-bottom: 1.8rem; }
+    h1 { font-size: 1.75rem; color: #38bdf8; margin-bottom: 0.4rem; }
+    p.sub { color: #94a3b8; font-size: 0.95rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-bottom: 1rem; }
+    @media (max-width: 540px) { .form-grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.35rem; font-weight: 600; }
+    input, select { width: 100%; padding: 0.8rem 0.95rem; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; font-size: 0.95rem; outline: none; }
+    input:focus, select:focus { border-color: #38bdf8; }
+    .full { grid-column: 1 / -1; }
+    .gen-btn { width: 100%; margin-top: 0.6rem; padding: 0.95rem; border: none; border-radius: 10px; background: #38bdf8; color: #0f172a; font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .gen-btn:hover { background: #7dd3fc; }
+    .results { margin-top: 1.6rem; display: grid; gap: 0.9rem; }
+    .card { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 1rem 1.1rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+    .card p { line-height: 1.6; font-size: 0.95rem; color: #e2e8f0; white-space: pre-wrap; }
+    .copy-btn { background: #334155; color: #38bdf8; border: 1px solid #475569; padding: 0.45rem 0.85rem; border-radius: 8px; cursor: pointer; font-size: 0.82rem; font-weight: 600; flex-shrink: 0; }
+    .copy-btn:hover { background: #475569; color: #fff; }
+    footer { text-align: center; margin-top: 2rem; font-size: 0.85rem; color: #64748b; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>QuickCopy Text Helper</h1>
+      <p class="sub">TikTok, Instagram aur YouTube ke liye foran captions, bios aur hashtags banayein.</p>
+    </div>
+
+    <div class="form-grid">
+      <div class="full">
+        <label for="topic">Aapka Topic / Keyword</label>
+        <input id="topic" type="text" placeholder="Masalan: Cricket, Gaming, Fashion, Travel, Motivation" />
+      </div>
+      <div>
+        <label for="type">Kya Banana Hai?</label>
+        <select id="type">
+          <option value="caption">Viral Captions</option>
+          <option value="bio">Profile Bios</option>
+          <option value="hashtag">Trending Hashtags</option>
+        </select>
+      </div>
+      <div>
+        <label for="tone">Style / Tone</label>
+        <select id="tone">
+          <option value="short">Short & Catchy</option>
+          <option value="roman">Roman Urdu</option>
+          <option value="pro">Professional</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="gen-btn" onclick="generateText()">Generate Text</button>
+
+    <div id="results" class="results"></div>
+
+    <footer>100% Free Creator Tool • No Login Needed</footer>
+  </div>
+
+  <script>
+    function generateText() {
+      const rawTopic = document.getElementById("topic").value.trim();
+      const topic = rawTopic || "Content Creation";
+      const tag = topic.replace(/\s+/g, "");
+      const type = document.getElementById("type").value;
+      const tone = document.getElementById("tone").value;
+      const out = document.getElementById("results");
+
+      let items = [];
+
+      if (type === "caption") {
+        if (tone === "short") {
+          items = [
+            `All about ${topic} today. Don't blink! ✨`,
+            `When ${topic} hits different. Rate this 1-10 👇`,
+            `Simple rule: More ${topic}, less stress. 🔥`,
+            `Saving the best ${topic} moment for last.`
+          ];
+        } else if (tone === "roman") {
+          items = [
+            `${topic} ka asli maza yahi hai! Aapka kya khayal hai? 👇`,
+            `Rozana kuch naya — aaj ka focus sirf ${topic} par. 🔥`,
+            `Agar aapko bhi ${topic} pasand hai to like aur share zaroor karein!`,
+            `Mehnat khamoshi se, aur result ${topic} mein nazar aata hai. ✨`
+          ];
+        } else {
+          items = [
+            `Sharing key insights on ${topic}. Which tip resonated with you the most?`,
+            `Consistency is everything in ${topic}. Here is today's breakdown.`,
+            `Elevate your perspective on ${topic} with this simple approach.`,
+            `What is your biggest challenge with ${topic}? Let's discuss in the comments.`
+          ];
+        }
+      } else if (type === "bio") {
+        if (tone === "short") {
+          items = [
+            `${topic} Creator ✨ | Daily tips & vibes | Follow for more!`,
+            `Obsessed with ${topic} 🎯 | New posts every day`,
+            `Making ${topic} simple & fun. DM for collabs 📩`
+          ];
+        } else if (tone === "roman") {
+          items = [
+            `${topic} ke shoqeen | Daily videos & tips | Support ke liye follow karein ❤️`,
+            `Simple aur asli ${topic} content | Nayi post rozana | DM for business`,
+            `${topic} ki duniya mein khush aamdeed ✨ | Subscribe / Follow karein!`
+          ];
+        } else {
+          items = [
+            `${topic} Specialist | Helping you grow with practical strategies | Inquiries via DM`,
+            `Curating high-value ${topic} content daily | Connect & collaborate`,
+            `Passionate about ${topic} & digital growth | New insights every week`
+          ];
+        }
+      } else {
+        const baseTag = tag.toLowerCase();
+        items = [
+          `#${baseTag} #${baseTag}lover #trending #viral #fyp #explorepage #pakistan #reels`,
+          `#${baseTag}tips #${baseTag}daily #contentcreator #foryou #growfast #instagood #tiktokpakistan`,
+          `#${baseTag}life #${baseTag}community #dailyvibes #shorts #discover #newpost #creator`
+        ];
+      }
+
+      out.innerHTML = items.map((text, idx) => `
+        <div class="card">
+          <p id="item-${idx}">${text}</p>
+          <button class="copy-btn" onclick="copyItem(${idx}, this)">Copy</button>
+        </div>
+      `).join("");
+    }
+
+    function copyItem(idx, btn) {
+      const text = document.getElementById("item-" + idx).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => btn.textContent = old, 1400);
+      });
+    }
+
+    generateText();
+  </script>
+</body>
+</html>
